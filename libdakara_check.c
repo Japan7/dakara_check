@@ -231,6 +231,11 @@ static void dakara_check_avf(AVFormatContext *s, dakara_check_results *res) {
 
 // ignore errors that are not relevant to instrumental tracks
 void dakara_check_inst_ignored_reports(dakara_check_results *res) {
+  if (!res->report.no_video_stream) {
+    // instrumental track shouldn’t have a video stream, so report an
+    // error when it does
+    res->report.too_many_video_streams = true;
+  }
   res->report.no_video_stream = false;
   res->report.no_duration = false;
 }
